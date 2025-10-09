@@ -1,10 +1,16 @@
-print("Welcome to the Grade calculator for college:\n")
-print("Please input each module along with your grades:\n")
+from tabulate import tabulate
+
+message1 = "Welcome to the Grade calculator for college:\n"
+message2 = "Please input each module along with your grades:\n"
+
+data = [[message1], [message2]]
+print(tabulate(data, tablefmt="fancy_grid"))
 
 class StudentGrades:
     def __init__(self):
         self.modules = []#defines modules as an empty list
         self.grades = []#defines grades as an empty list
+        self.credits = []
         self.name = ''#this is defined as empty string to allow our user to enter their own name
 
 
@@ -22,12 +28,18 @@ class StudentGrades:
             while True:
                 try:
                     grade = int(input(f"Grade received for {module}: "))
+                    
                     break
                 except ValueError:#throws ValueError if anything other than an integer is inputted
                     print("Please enter a valid Grade")
+            while True:
+                credit = int(input(f"How many credits for {module}: "))
+                break
+            
         
             self.modules.append(module)#appends the module entered to our modules list
             self.grades.append(grade)#appends the grade entered to our module list
+            self.credits.append(credit)
 
         #method for calculating the students average grades
     def averageGrade(self):
@@ -36,12 +48,15 @@ class StudentGrades:
         return sum(self.grades)/len(self.grades)
         
     def display_results(self):
-        print(f"Hi {self.name}, Here is a Breakdown of your results of your results:\n")
-        for i in range(len(self.modules)):
-            print(f"Module:  {self.modules[i]}, Grade = {self.grades[i]}")
+        print(f"\nHi {self.name}, Here is a Breakdown of your results of your results:\n")
+        #for i in range(len(self.modules)):
+            #print(f"Module:  {self.modules[i]}, Grade = {self.grades[i]}")
+        headers = ["module", "grade", "credits"]
+        table = list(zip(self.modules, self.grades, self.credits))
+        print(tabulate(table, headers, tablefmt="fancy_grid"))
 
         average = self.averageGrade()
-        print(f"Your current grade average is {average:2f}")
+        print(f"\nYour current grade average is {average:2f}\n")
 
         match average:
             case a if average < 40:
